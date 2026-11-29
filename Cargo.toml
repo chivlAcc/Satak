@@ -1,0 +1,24 @@
+[package]
+name = "satak"
+version = "0.0.1"
+edition = "2021"
+description = "Modular, memory-efficient star-trail astrophotography CLI"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+walkdir = "2"
+natord = "1"
+indicatif = "0.17"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff", "webp", "bmp", "rayon"] }
+rawloader = "0.37.2"
+zip = { version = "2", default-features = false, features = ["deflate", "deflate64", "aes-crypto"] }
+sevenz-rust2 = { version = "0.25", default-features = false, features = ["aes256", "deflate", "ppmd"] }
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

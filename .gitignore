@@ -1,0 +1,5 @@
+/target/
+/dist/
+*.rs.bk
+.satak_tmp_*/
+test_frames/
